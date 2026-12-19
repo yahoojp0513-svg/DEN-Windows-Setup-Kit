@@ -1,2 +1,111 @@
-# DEN-Windows-Setup-Kit
-Windows 11初期設定・WinGetアプリ導入・個人用台帳編集 / PowerShell toolkit for Windows 11 setup, WinGet apps and personal catalogs, with JA/EN prompts and settings backup/restore.
+# PC Setup Toolkit
+
+日本語 | [English](README.en.md)
+
+Windows 11の初期設定と、WinGetを使ったアプリ導入を対話形式で進めるPowerShell製ツールです。
+DEN-HOME LABでのPCセットアップを出発点に、設定の選択、変更前のバックアップ、結果の確認を一つのメニューから行えるようにしています。
+
+**開発・検証段階です。** 構文チェックとモックテストは実施していますが、実際の設定適用・アプリ導入・再起動を挟んだ復元は、まだVMware上での検証が必要です。
+バックアップは本ツールが変更した設定を戻すためのもので、Windows全体やファイル内容を復元するシステムイメージではありません。
+
+## できること
+
+- **統合メニュー**：Windows初期設定、アプリ導入、初期設定後のアプリ導入を選択。処理終了後はメニューに戻ります。
+- **説明付きの27項目**：既定値をまとめて採用するか、項目ごとにTrue／Falseを選択。Enterで項目の既定値を採用します。
+- **設定前のバックアップ**：レジストリ値、ネットワーク、共有ルール、サービスなどを保存。取得・読み戻しに失敗したら設定変更に進みません。
+- **設定の復元**：変更履歴を使って対象設定を戻し、未復元・復元対象外の項目も報告します。
+- **ネットワークの個別確認**：物理NICごとに接続先を確認してPrivate化を選択。探索・ファイル共有は独立して選べます。
+- **台帳から1本ずつアプリ導入**：WinGetの`winget`／`msstore`ソースに対応。製品情報を確認してから導入します。
+- **外部JSONによる管理**：アプリとカテゴリの追加は台帳の編集だけ。カテゴリは自動生成します。
+- **台帳編集ツール**：候補の追加・編集・削除、個人用への別名保存、検証と上書き前バックアップに対応。
+- **日本語・英語の併記**：ツールの操作案内は両言語で表示。台帳の名前・カテゴリ・注意事項は入力どおり表示します。
+
+## はじめ方
+
+対象はWindows 11、Windows PowerShell 5.1です。64bit OSでは64bit PowerShellを使用します。
+アプリ導入にはWinGetとインターネット接続が必要です。
+
+1. プロジェクトの実行用ファイルを、フォルダー構成を維持してPCまたはUSBへコピーします。
+2. **`Run-Setup.cmd`を通常権限でダブルクリック**します。
+3. 次のメニューから処理を選び、説明と選択内容を確認して進めます。
+
+| 番号 | 内容 |
+|---|---|
+| 1 | Windows初期設定 |
+| 2 | 台帳からアプリを選んで導入 |
+| 3 | Windows初期設定 → 自動でアプリ導入（既知フォルダー変更時は再起動後に再開） |
+| 4 | アプリ台帳を編集・個人用に保存 |
+| 0 | 終了 |
+
+初期設定が必要に応じてUACを要求します。メニュー全体を管理者として実行する必要はありません。
+「3」では通常、初期設定後に追加確認なしでアプリ導入へ進み、最後に再起動を案内します。既知フォルダーの参照先が実際に変わった場合だけ途中で止まるので、再起動後にメニューの「2」から再開してください。
+
+### 個別の入口
+
+| ファイル | 用途 |
+|---|---|
+| `Run-Setup.cmd` | 統合メニュー |
+| `Run-FirstSetup.cmd` | 初期設定のみ |
+| `Run-InstallApps.cmd` | アプリ導入のみ |
+| `Run-EditCatalog.cmd` | 台帳の編集・個人用に保存 |
+| `Run-RestoreFirstSetup.cmd` | 保存したバックアップから設定を復元 |
+| `config/PC-Setup-Applications.catalog.json` | アプリ管理用の正本 |
+
+## フォルダー構成
+
+起動用CMDとREADMEはプロジェクトルートに置いています。
+
+| フォルダー | 内容 |
+|---|---|
+| `scripts/` | PowerShellの処理本体・設定項目の定義 |
+| `config/` | 標準アプリ台帳 |
+| `config/profiles/` | 個人・用途別の台帳。導入時に選択可能 |
+| `docs/` | 日本語・英語の操作ガイドとGitHub用紹介文 |
+| `archive/applications/` | 元の標準インポートJSON・TXT（現行処理からは参照しない） |
+| `archive/registry/` | 保管用REGファイル（自動実行しない） |
+| `tests/` | 設定操作や外部プロセスをモックしたテスト |
+
+USBへ持ち出す場合は、ルートのCMDと `scripts/`・`config/` を構成ごとコピーしてください。
+バックアップと実行ログは、従来どおり各PCのユーザープロファイル内に保存します。
+
+## 選択と復元の範囲
+
+Trueは「説明された処理を実行」、Falseは「現状維持」です。Falseで逆の設定に切り替わることはありません。
+既定値にはネットワーク探索・共有の有効化も含まれます。NICのPrivate化は追加確認し、Enterなら現状を維持します。最後の適用確認もEnterでキャンセルします。
+
+OneDrive関連の処理は既知フォルダーの参照先を戻すもので、同期停止・ログアウトやファイル移動は行いません。
+設定の復元では、追加したアプリ、ファイル内容、Explorerの作業状態は戻りません。新規フォルダーにデータがある場合は保持します。
+
+## アプリ台帳
+
+`config/PC-Setup-Applications.catalog.json`の`Applications`を編集します。表示名・カテゴリ・ソース・ID・一括対象フラグ・注意事項を保持します。
+JSONを直接編集する代わりに、`Run-EditCatalog.cmd` または統合メニュー「4」を使えます。個人用台帳は `config/profiles/` に独立したJSONとして保存し、導入時に選択できます。標準台帳の更新は個人用へ自動反映しません。
+現在は57候補（winget 44件、msstore 13件）を収録していますが、全候補の発行元・配布状況・動作を検証済みという意味ではありません。
+
+**現在のアプリ導入は台帳からの個別選択です。** `IncludeInBulk`は将来の一括導入に備えた情報で、Falseの候補も選択できます。
+IDを直接入力して導入する画面、台帳の一括導入、PCからのアプリ吸い出し、標準インポートJSON／TXTの自動生成は未実装です。
+管理用JSONはWinGet標準インポート形式とは異なるため、そのまま`winget import`に渡せません。
+
+## ドキュメント
+
+| 内容 | 日本語 | English |
+|---|---|---|
+| 統合メニュー | [使い方](docs/SETUP-README.md) | [Guide](docs/SETUP-README.en.md) |
+| 初期設定・バックアップ・復元 | [使い方](docs/FIRSTSETUP-README.md) | [Guide](docs/FIRSTSETUP-README.en.md) |
+| アプリ導入・台帳編集 | [使い方](docs/APPLICATIONS-README.md) | [Guide](docs/APPLICATIONS-README.en.md) |
+| 台帳編集ツール・個人用台帳 | [使い方](docs/CATALOG-README.md) | [Guide](docs/CATALOG-README.en.md) |
+| GitHubの入力場所と公開手順 | [手順](docs/GITHUB-PUBLISH.md) | [Guide](docs/GITHUB-PUBLISH.en.md) |
+
+## 検証状況
+
+開発時にWindows PowerShell 5.1で構文・説明プレビュー・台帳検証を行い、Pester 3.4.0のモックテスト72件が成功しています。
+これは実際のWindows設定変更やインストールの動作保証ではありません。VMware上での適用・再実行・復元確認と、全パッケージの検証は今後の課題です。
+
+テストを行う場合は、プロジェクトフォルダーのWindows PowerShellで通常権限で実行します。Pester 3.4.0が必要です。
+
+```powershell
+Import-Module Pester -RequiredVersion 3.4.0
+Invoke-Pester -Script .\tests
+```
+
+設定変更の呼び出しはモックに置き換えます。テスト用ファイルは一時領域に作成します。
