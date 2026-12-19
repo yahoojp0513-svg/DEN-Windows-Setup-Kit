@@ -1,0 +1,585 @@
+﻿{
+  "SchemaVersion": 1,
+  "Title": "DEN-PC Setup Toolkit アプリケーション台帳",
+  "UpdatedDate": "2026-12-17",
+  "Description": "表示名・分類・ソース・ID・一括導入対象・注意事項を管理する正本。WinGet標準インポート形式ではない。",
+  "UsageNotes": [
+    "アプリの追加・分類・一括導入対象の変更はApplicationsを編集する。",
+    "IncludeInBulk=falseは候補の削除ではなく一括導入からの除外。個別・選択導入では確認して利用する。",
+    "バージョン固定なし。現在の配布状況・発行元・インストール動作は未検証。",
+    "利用規約・使用許諾は導入時に確認して承諾する。",
+    "SourceDetailsとOriginalMetadataは既存ファイルの情報を引き継いだもの。現在の端末の設定を示すものではない。"
+  ],
+  "OriginalMetadata": {
+    "JsonFile": "PC-Setup-Applications.json",
+    "TextFile": "PC-Setup-Applications.txt",
+    "WinGetSchema": "https://aka.ms/winget-packages.schema.2.0.json",
+    "CreationDate": "2026-12-17T15:22:00.543+09:00",
+    "WinGetVersion": "1.30.320",
+    "TextDate": "2026-12-17",
+    "Provenance": [
+      "元データ: applications(2).json 34件 + winget-search-results(4).txt 24件 = 58件",
+      "重複1件を整理 → 57件（winget 44件 / msstore 13件）",
+      "元データの選定を尊重し、以前の手動導入リスト等は追加していない。",
+      "バージョン固定なし。実際の配布状況・インストール動作は未検証。"
+    ],
+    "OriginalNotes": [
+      "・CPU-Z TAICHI / Intel Graphics Software / Intel DSA / Logi関連: 対応するハードウェアか確認。",
+      "・Microsoft.Office: ライセンス契約・エディション・言語を確認。business/ja-jp の厳密な展開にはODTの構成が必要な場合がある。",
+      "・Zabbix Agent 2 / Windows Exporter: サーバ側登録・アクセス制限・ポート等を個別に設定。",
+      "・Tailscale / NordVPN / NoMachine / 各クラウド・連絡用ソフト: ログインや接続設定を別途行う。",
+      "・Canon PRINT / Print Assistant: プリンタの機種別ドライバとは別。",
+      "・WordPress Studio: Store版を保持。CLIが必要なら公式の通常版を検討。",
+      "・ChatGPT Classic: OpenAI公式のChatGPTと同じ製品とは確認できていない。インストール前に配布元を確認。"
+    ],
+    "LegacyImportInstructions": [
+      "PowerShellでJSONを置いたディレクトリに移動してから:",
+      "winget import -i \".\\PC-Setup-Applications.json\" --no-upgrade",
+      "※ パッケージの利用規約・使用許諾は確認して承諾する。新規PCでの動作は未検証。",
+      "※ JSONは一括導入用。用途ごとに選択して導入するスクリプトを作る場合は上の分類を利用。"
+    ]
+  },
+  "Reconciliation": {
+    "OriginalJsonCount": 57,
+    "OriginalTextRowCount": 55,
+    "JsonOnly": [
+      "msstore|XP8BT8DW290MPQ",
+      "msstore|XP8C2N5N0SHC3X"
+    ],
+    "TextOnly": [],
+    "DuplicateSourceIds": [],
+    "CategoryCountCorrections": [
+      "基本ソフト・操作環境: 元TXTの見出し7件に対し明細6件。",
+      "コミュニケーション・AI: 元TXTの見出し5件に対し明細4件。",
+      "JSONにのみ存在する2件は分類を推測せず未分類として保持。"
+    ]
+  },
+  "SourceDetails": [
+    {
+      "Argument": "https://cdn.winget.microsoft.com/cache",
+      "Identifier": "Microsoft.Winget.Source_8wekyb3d8bbwe",
+      "Name": "winget",
+      "Type": "Microsoft.PreIndexed.Package"
+    },
+    {
+      "Argument": "https://storeedgefd.dsx.mp.microsoft.com/v9.0",
+      "Identifier": "StoreEdgeFD",
+      "Name": "msstore",
+      "Type": "Microsoft.Rest"
+    }
+  ],
+  "Applications": [
+    {
+      "Name": "7-Zip",
+      "Category": "基本ソフト・操作環境",
+      "Source": "winget",
+      "Id": "7zip.7zip",
+      "IncludeInBulk": true,
+      "Notes": []
+    },
+    {
+      "Name": "Google Chrome",
+      "Category": "基本ソフト・操作環境",
+      "Source": "winget",
+      "Id": "Google.Chrome",
+      "IncludeInBulk": true,
+      "Notes": []
+    },
+    {
+      "Name": "Google 日本語入力",
+      "Category": "基本ソフト・操作環境",
+      "Source": "winget",
+      "Id": "Google.JapaneseIME",
+      "IncludeInBulk": true,
+      "Notes": []
+    },
+    {
+      "Name": "EarTrumpet",
+      "Category": "基本ソフト・操作環境",
+      "Source": "winget",
+      "Id": "File-New-Project.EarTrumpet",
+      "IncludeInBulk": true,
+      "Notes": []
+    },
+    {
+      "Name": "IObit Uninstaller",
+      "Category": "基本ソフト・操作環境",
+      "Source": "winget",
+      "Id": "IObit.Uninstaller",
+      "IncludeInBulk": true,
+      "Notes": []
+    },
+    {
+      "Name": "サクラエディタ",
+      "Category": "基本ソフト・操作環境",
+      "Source": "winget",
+      "Id": "sakura-editor.sakura",
+      "IncludeInBulk": true,
+      "Notes": []
+    },
+    {
+      "Name": "Microsoft Office / Microsoft 365",
+      "Category": "オフィス・PDF・印刷",
+      "Source": "winget",
+      "Id": "Microsoft.Office",
+      "IncludeInBulk": false,
+      "Notes": [
+        "ライセンス契約・エディション・言語を確認。business/ja-jp の厳密な展開にはODTの構成が必要な場合がある。"
+      ]
+    },
+    {
+      "Name": "Adobe Acrobat Reader (64-bit)",
+      "Category": "オフィス・PDF・印刷",
+      "Source": "winget",
+      "Id": "Adobe.Acrobat.Reader.64-bit",
+      "IncludeInBulk": true,
+      "Notes": []
+    },
+    {
+      "Name": "PDF24 Creator",
+      "Category": "オフィス・PDF・印刷",
+      "Source": "winget",
+      "Id": "geeksoftwareGmbH.PDF24Creator",
+      "IncludeInBulk": true,
+      "Notes": []
+    },
+    {
+      "Name": "Canon PRINT",
+      "Category": "オフィス・PDF・印刷",
+      "Source": "msstore",
+      "Id": "9PMK584KQVC2",
+      "IncludeInBulk": false,
+      "Notes": [
+        "プリンタの機種別ドライバとは別。利用する機種を確認して選択導入する。"
+      ]
+    },
+    {
+      "Name": "Canon Print Assistant",
+      "Category": "オフィス・PDF・印刷",
+      "Source": "msstore",
+      "Id": "9NDR70LP5W3Q",
+      "IncludeInBulk": false,
+      "Notes": [
+        "プリンタの機種別ドライバとは別。利用する機種を確認して選択導入する。"
+      ]
+    },
+    {
+      "Name": "Discord",
+      "Category": "コミュニケーション・AI",
+      "Source": "winget",
+      "Id": "Discord.Discord",
+      "IncludeInBulk": true,
+      "Notes": [
+        "ログインや接続設定の要否を確認し、必要な設定を別途行う。"
+      ]
+    },
+    {
+      "Name": "LINE Desktop",
+      "Category": "コミュニケーション・AI",
+      "Source": "msstore",
+      "Id": "XPFCC4CD725961",
+      "IncludeInBulk": true,
+      "Notes": [
+        "ログインや接続設定の要否を確認し、必要な設定を別途行う。"
+      ]
+    },
+    {
+      "Name": "ChatGPT",
+      "Category": "コミュニケーション・AI",
+      "Source": "winget",
+      "Id": "OpenAI.ChatGPT",
+      "IncludeInBulk": true,
+      "Notes": [
+        "ログインや接続設定の要否を確認し、必要な設定を別途行う。"
+      ]
+    },
+    {
+      "Name": "ChatGPT Classic",
+      "Category": "コミュニケーション・AI",
+      "Source": "msstore",
+      "Id": "9NT1R1C2HH7J",
+      "IncludeInBulk": false,
+      "Notes": [
+        "ログインや接続設定の要否を確認し、必要な設定を別途行う。",
+        "OpenAI公式のChatGPTと同じ製品とは確認できていない。インストール前に配布元を確認。"
+      ]
+    },
+    {
+      "Name": "Google Drive",
+      "Category": "クラウド・VPN・リモートアクセス",
+      "Source": "winget",
+      "Id": "Google.GoogleDrive",
+      "IncludeInBulk": true,
+      "Notes": [
+        "ログインや接続設定の要否を確認し、必要な設定を別途行う。"
+      ]
+    },
+    {
+      "Name": "Microsoft OneDrive",
+      "Category": "クラウド・VPN・リモートアクセス",
+      "Source": "winget",
+      "Id": "Microsoft.OneDrive",
+      "IncludeInBulk": true,
+      "Notes": [
+        "ログインや接続設定の要否を確認し、必要な設定を別途行う。"
+      ]
+    },
+    {
+      "Name": "NordVPN",
+      "Category": "クラウド・VPN・リモートアクセス",
+      "Source": "winget",
+      "Id": "NordSecurity.NordVPN",
+      "IncludeInBulk": false,
+      "Notes": [
+        "ログインや接続設定の要否を確認し、必要な設定を別途行う。",
+        "契約・利用条件を確認して選択導入する。"
+      ]
+    },
+    {
+      "Name": "Tailscale",
+      "Category": "クラウド・VPN・リモートアクセス",
+      "Source": "winget",
+      "Id": "Tailscale.Tailscale",
+      "IncludeInBulk": true,
+      "Notes": [
+        "ログインや接続設定の要否を確認し、必要な設定を別途行う。"
+      ]
+    },
+    {
+      "Name": "NoMachine",
+      "Category": "クラウド・VPN・リモートアクセス",
+      "Source": "winget",
+      "Id": "NoMachine.NoMachine",
+      "IncludeInBulk": true,
+      "Notes": [
+        "ログインや接続設定の要否を確認し、必要な設定を別途行う。"
+      ]
+    },
+    {
+      "Name": "WinSCP",
+      "Category": "クラウド・VPN・リモートアクセス",
+      "Source": "winget",
+      "Id": "WinSCP.WinSCP",
+      "IncludeInBulk": true,
+      "Notes": [
+        "ログインや接続設定の要否を確認し、必要な設定を別途行う。"
+      ]
+    },
+    {
+      "Name": "Tera Term 5",
+      "Category": "クラウド・VPN・リモートアクセス",
+      "Source": "winget",
+      "Id": "TeraTermProject.teraterm5",
+      "IncludeInBulk": true,
+      "Notes": [
+        "ログインや接続設定の要否を確認し、必要な設定を別途行う。"
+      ]
+    },
+    {
+      "Name": "Hasleo Backup Suite Free",
+      "Category": "バックアップ・診断・ベンチマーク",
+      "Source": "winget",
+      "Id": "Hasleo.BackupSuiteFree",
+      "IncludeInBulk": true,
+      "Notes": []
+    },
+    {
+      "Name": "CPU-Z TAICHI",
+      "Category": "バックアップ・診断・ベンチマーク",
+      "Source": "winget",
+      "Id": "CPUID.CPU-Z.TAICHI",
+      "IncludeInBulk": false,
+      "Notes": [
+        "対応するハードウェアか確認。"
+      ]
+    },
+    {
+      "Name": "HWMonitor",
+      "Category": "バックアップ・診断・ベンチマーク",
+      "Source": "winget",
+      "Id": "CPUID.HWMonitor",
+      "IncludeInBulk": true,
+      "Notes": []
+    },
+    {
+      "Name": "HWiNFO",
+      "Category": "バックアップ・診断・ベンチマーク",
+      "Source": "winget",
+      "Id": "REALiX.HWiNFO",
+      "IncludeInBulk": true,
+      "Notes": []
+    },
+    {
+      "Name": "CrystalDiskInfo Shizuku Edition",
+      "Category": "バックアップ・診断・ベンチマーク",
+      "Source": "winget",
+      "Id": "CrystalDewWorld.CrystalDiskInfo.ShizukuEdition",
+      "IncludeInBulk": true,
+      "Notes": []
+    },
+    {
+      "Name": "CrystalDiskMark Aoi Edition",
+      "Category": "バックアップ・診断・ベンチマーク",
+      "Source": "winget",
+      "Id": "CrystalDewWorld.CrystalDiskMark.AoiEdition",
+      "IncludeInBulk": true,
+      "Notes": []
+    },
+    {
+      "Name": "smartmontools",
+      "Category": "バックアップ・診断・ベンチマーク",
+      "Source": "winget",
+      "Id": "smartmontools.smartmontools",
+      "IncludeInBulk": true,
+      "Notes": []
+    },
+    {
+      "Name": "Intel Driver & Support Assistant",
+      "Category": "ドライバ・周辺機器",
+      "Source": "winget",
+      "Id": "Intel.IntelDriverAndSupportAssistant",
+      "IncludeInBulk": false,
+      "Notes": [
+        "対応するハードウェアか確認。"
+      ]
+    },
+    {
+      "Name": "Intel Graphics Software",
+      "Category": "ドライバ・周辺機器",
+      "Source": "msstore",
+      "Id": "9P8K5G2MWW6Z",
+      "IncludeInBulk": false,
+      "Notes": [
+        "対応するハードウェアか確認。"
+      ]
+    },
+    {
+      "Name": "Logi Tune",
+      "Category": "ドライバ・周辺機器",
+      "Source": "winget",
+      "Id": "Logitech.LogiTune",
+      "IncludeInBulk": false,
+      "Notes": [
+        "対応するハードウェアか確認。"
+      ]
+    },
+    {
+      "Name": "Logi Options+",
+      "Category": "ドライバ・周辺機器",
+      "Source": "winget",
+      "Id": "Logitech.OptionsPlus",
+      "IncludeInBulk": false,
+      "Notes": [
+        "対応するハードウェアか確認。"
+      ]
+    },
+    {
+      "Name": "Logitech Unifying Software",
+      "Category": "ドライバ・周辺機器",
+      "Source": "winget",
+      "Id": "Logitech.UnifyingSoftware",
+      "IncludeInBulk": false,
+      "Notes": [
+        "対応するハードウェアか確認。"
+      ]
+    },
+    {
+      "Name": "Logicool G HUB",
+      "Category": "ドライバ・周辺機器",
+      "Source": "winget",
+      "Id": "Logitech.GHUB",
+      "IncludeInBulk": false,
+      "Notes": [
+        "対応するハードウェアか確認。"
+      ]
+    },
+    {
+      "Name": "Git",
+      "Category": "開発・CAD・Web制作",
+      "Source": "winget",
+      "Id": "Git.Git",
+      "IncludeInBulk": true,
+      "Notes": []
+    },
+    {
+      "Name": "PowerShell",
+      "Category": "開発・CAD・Web制作",
+      "Source": "winget",
+      "Id": "Microsoft.PowerShell",
+      "IncludeInBulk": true,
+      "Notes": []
+    },
+    {
+      "Name": "Visual Studio Code",
+      "Category": "開発・CAD・Web制作",
+      "Source": "winget",
+      "Id": "Microsoft.VisualStudioCode",
+      "IncludeInBulk": true,
+      "Notes": []
+    },
+    {
+      "Name": "Windows Terminal",
+      "Category": "開発・CAD・Web制作",
+      "Source": "winget",
+      "Id": "Microsoft.WindowsTerminal",
+      "IncludeInBulk": true,
+      "Notes": []
+    },
+    {
+      "Name": "FreeCAD",
+      "Category": "開発・CAD・Web制作",
+      "Source": "winget",
+      "Id": "FreeCAD.FreeCAD",
+      "IncludeInBulk": true,
+      "Notes": []
+    },
+    {
+      "Name": "WordPress Studio",
+      "Category": "開発・CAD・Web制作",
+      "Source": "msstore",
+      "Id": "9PNTBL35PZVS",
+      "IncludeInBulk": true,
+      "Notes": [
+        "Store版を保持。CLIが必要なら公式の通常版を検討。"
+      ]
+    },
+    {
+      "Name": "iPerf3",
+      "Category": "ネットワーク測定・監視",
+      "Source": "winget",
+      "Id": "ar51an.iPerf3",
+      "IncludeInBulk": true,
+      "Notes": []
+    },
+    {
+      "Name": "Speedtest by Ookla",
+      "Category": "ネットワーク測定・監視",
+      "Source": "winget",
+      "Id": "Ookla.Speedtest.Desktop",
+      "IncludeInBulk": true,
+      "Notes": []
+    },
+    {
+      "Name": "Prometheus Windows Exporter",
+      "Category": "ネットワーク測定・監視",
+      "Source": "winget",
+      "Id": "Prometheus.WindowsExporter",
+      "IncludeInBulk": true,
+      "Notes": [
+        "サーバ側登録・アクセス制限・ポート等を個別に設定。"
+      ]
+    },
+    {
+      "Name": "Zabbix Agent 2 (64-bit)",
+      "Category": "ネットワーク測定・監視",
+      "Source": "winget",
+      "Id": "Zabbix.Agent.2",
+      "IncludeInBulk": true,
+      "Notes": [
+        "サーバ側登録・アクセス制限・ポート等を個別に設定。"
+      ]
+    },
+    {
+      "Name": "Apple Music",
+      "Category": "画像・動画・音楽",
+      "Source": "msstore",
+      "Id": "9PFHDD62MXS1",
+      "IncludeInBulk": false,
+      "Notes": [
+        "契約・利用条件を確認して選択導入する。"
+      ]
+    },
+    {
+      "Name": "OBS Studio",
+      "Category": "画像・動画・音楽",
+      "Source": "winget",
+      "Id": "OBSProject.OBSStudio",
+      "IncludeInBulk": true,
+      "Notes": []
+    },
+    {
+      "Name": "VLC media player",
+      "Category": "画像・動画・音楽",
+      "Source": "winget",
+      "Id": "VideoLAN.VLC",
+      "IncludeInBulk": true,
+      "Notes": []
+    },
+    {
+      "Name": "MediaInfo GUI",
+      "Category": "画像・動画・音楽",
+      "Source": "winget",
+      "Id": "MediaArea.MediaInfo.GUI",
+      "IncludeInBulk": true,
+      "Notes": []
+    },
+    {
+      "Name": "NeeView",
+      "Category": "画像・動画・音楽",
+      "Source": "winget",
+      "Id": "neelabo.NeeView",
+      "IncludeInBulk": true,
+      "Notes": []
+    },
+    {
+      "Name": "AV1 Video Extension",
+      "Category": "画像・動画・音楽",
+      "Source": "msstore",
+      "Id": "9MVZQVXJBQ9V",
+      "IncludeInBulk": true,
+      "Notes": []
+    },
+    {
+      "Name": "AVC Encoder Video Extension",
+      "Category": "画像・動画・音楽",
+      "Source": "msstore",
+      "Id": "9PB0TRCNRHFX",
+      "IncludeInBulk": true,
+      "Notes": []
+    },
+    {
+      "Name": "HEIF 画像表示オプション",
+      "Category": "画像・動画・音楽",
+      "Source": "msstore",
+      "Id": "9PMMSR1CGPWG",
+      "IncludeInBulk": true,
+      "Notes": []
+    },
+    {
+      "Name": "Steam",
+      "Category": "ゲーム",
+      "Source": "winget",
+      "Id": "Valve.Steam",
+      "IncludeInBulk": true,
+      "Notes": []
+    },
+    {
+      "Name": "Zero Quake",
+      "Category": "防災",
+      "Source": "msstore",
+      "Id": "9N0K5TJMZR7Z",
+      "IncludeInBulk": true,
+      "Notes": []
+    },
+    {
+      "Name": "名称・配布元要確認",
+      "Category": "未分類",
+      "Source": "msstore",
+      "Id": "XP8BT8DW290MPQ",
+      "IncludeInBulk": false,
+      "Notes": [
+        "元JSONにのみ登録。元TXTに明細なし。名称・発行元・分類を確認してから導入する。"
+      ]
+    },
+    {
+      "Name": "名称・配布元要確認",
+      "Category": "未分類",
+      "Source": "msstore",
+      "Id": "XP8C2N5N0SHC3X",
+      "IncludeInBulk": false,
+      "Notes": [
+        "元JSONにのみ登録。元TXTに明細なし。名称・発行元・分類を確認してから導入する。"
+      ]
+    }
+  ]
+}
